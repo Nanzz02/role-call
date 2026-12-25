@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Role Call: where your job stands in India</title>
+<meta name="description" content="Look up a role to see its hiring growth, openings and career moves in India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Khand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="#" id="home">Role Call</a>
+  <a class="toplink" href="#method">How this works</a>
+</header>
+
+<main>
+  <section class="stage" id="stage">
+    <div class="ask">
+      <h1>Where does your job stand in India right now?</h1>
+      <form class="search" id="search" role="search" autocomplete="off">
+        <label for="q">Your job title, or one you want</label>
+        <div class="field">
+          <input id="q" type="text" placeholder="Type a job or browse fields" role="combobox" aria-expanded="false" aria-controls="options" aria-autocomplete="list" aria-describedby="cover" spellcheck="false">
+          <button type="submit">Look it up</button>
+        </div>
+        <ul id="options" role="listbox" aria-label="Fields and roles" hidden></ul>
+        <p class="cover" id="cover"></p>
+        <p class="message" id="message" role="status"></p>
+      </form>
+    </div>
+
+    <section class="drop" id="drop" aria-labelledby="drop-title">
+      <div class="drop-head">
+        <h2 id="drop-title">Or pick a field</h2>
+        <button type="button" class="plain" id="all-fields" hidden>Back to all fields</button>
+      </div>
+      <div class="arena" id="arena"></div>
+    </section>
+
+    <article class="certificate" id="certificate" tabindex="-1" hidden></article>
+
+    <section class="floor" id="floor" aria-labelledby="floor-title" hidden>
+      <h2 id="floor-title">Its place on the market floor</h2>
+      <div class="axis-x" aria-hidden="true"><span>More openings</span><span>Fewer openings</span></div>
+      <div class="pits" id="pits"></div>
+      <button type="button" class="plain" id="reveal" aria-expanded="false" aria-controls="pits">Show the other roles</button>
+    </section>
+  </section>
+
+  <section class="moves" id="moves" aria-labelledby="moves-title" hidden>
+    <h2 id="moves-title"></h2>
+    <p class="moves-note">Grouped by whether you change field and how many new skills you need. Open a role to see the gaps.</p>
+    <div class="board" id="board"></div>
+  </section>
+
+  <section class="method" id="method" aria-labelledby="method-title">
+    <h2 id="method-title">How this works</h2>
+    <div class="method-grid">
+      <div>
+        <h3>Where a role stands</h3>
+        <p>We compare hiring growth with the overall Indian job market, then look at how many openings there are. The line for “more openings” is 1,000. This adapts the BCG matrix, which was made for products, not people.</p>
+        <h3>Where you could go</h3>
+        <p>We compare the skills each role relies on. A move counts as needing new skills when at least 30% of the important skills are gaps, or one gap is very large. This adapts the Ansoff matrix.</p>
+      </div>
+      <div>
+        <h3>What it can’t tell you</h3>
+        <ul>
+          <li>What will happen to you. These are typical jobs, not your experience.</li>
+          <li>The long-term outlook. Growth covers one year and broad job families.</li>
+          <li>The full job market. Openings are estimated from one job site on 26 December 2026, and miss campus, referral and freelance work.</li>
+          <li>Indian skill ratings. Skill gaps use US data, because we found no Indian equivalent.</li>
+          <li>Pay. Too few job ads disclose it.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Sources</h3>
+        <ul>
+          <li><a href="https://www.shine.com/">Shine.com</a> for openings, experience and skills in ads</li>
+          <li><a href="https://www.foundit.in/career-advice/wp-content/uploads/2026/07/foundit-Insights-Tracker-June26-Trends-2.pdf">foundit Insights Tracker</a>, June 2026, for growth by function</li>
+          <li><a href="https://www.infoedge.in/pdfs/News_Events_pdfs/Naukri-Jobspeak-November-2026.pdf">Naukri JobSpeak</a>, November 2026, for growth by industry</li>
+          <li><a href="https://github.com/pgmyrek/2025_GenAI_scores_ISCO08">ILO Working Paper 140</a> for AI exposure (CC BY 4.0)</li>
+          <li><a href="https://www.onetcenter.org/database.html">O*NET 31.1 Database</a> for skill ratings</li>
+        </ul>
+        <p class="legal">This page includes information from the O*NET 31.1 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. This is an adaptation of a copyrighted work of the International Labour Organization (ILO). This adaptation has not been prepared, reviewed or endorsed by the ILO and should not be considered an official ILO adaptation. The ILO disclaims all responsibility for its content and accuracy. Responsibility rests solely with the author of the adaptation.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<noscript><p class="noscript">Role Call needs JavaScript to look up roles.</p></noscript>
+<script src="data.js"></script>
+<script src="score.js"></script>
+<script src="gravity.js"></script>
+<script src="portal.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
