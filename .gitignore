@@ -2,3 +2,4 @@
 __pycache__/
 ~$*
 data/role-call-data-v1-global.xlsx
+pipeline/

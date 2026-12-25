@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 // Short code, floor name, and the real-world titles people type.
 const INFO = {
   'Digital marketing specialist': ['DIGI', 'Digital marketing', 'seo specialist, sem, performance marketer, growth marketer, ppc, google ads, digital marketer, digital marketing manager, email marketing'],
-  'Brand / marketing executive': ['BRND', 'Brand and marketing', 'brand manager, marketing manager, assistant brand manager, marketing associate, trade marketing, market research, category marketing, marketer, marketing'],
+  'Brand / marketing executive': ['BRND', 'Brand and marketing', 'brand manager, marketing manager, assistant brand manager, marketing associate, trade marketing, category marketing, marketer, marketing'],
   'Social media executive': ['SOCL', 'Social media', 'social media manager, social media strategist, community manager, influencer marketing, content creator, instagram manager'],
   'Advertising executive': ['ADVT', 'Advertising', 'account executive agency, media planner, media buyer, client servicing, ad agency, account planner'],
   'PR / communications executive': ['PRCO', 'PR and comms', 'public relations, corporate communications, publicist, media relations, artist publicist, communications manager'],
@@ -13,16 +13,48 @@ const INFO = {
   'Fashion designer': ['FASH', 'Fashion design', 'apparel designer, textile designer, garment designer, stylist, costume designer, fashion stylist'],
   'Industrial / product designer': ['INDL', 'Industrial design', 'industrial designer, furniture designer, packaging designer, physical product designer'],
   'E-commerce executive': ['ECOM', 'E-commerce', 'ecommerce manager, marketplace manager, online seller, amazon executive, d2c manager, online merchant'],
-  'Retail store associate': ['RETL', 'Retail store', 'store associate, sales associate, shop assistant, fashion consultant, cashier, store staff, store manager'],
-  'Retail buyer / merchandiser': ['BUYR', 'Buying and merchandising', 'fashion buyer, buyer, visual merchandiser, category manager, fashion merchandiser, retail planner, merchandiser'],
+  'Retail store associate': ['RETL', 'Retail store', 'store associate, sales associate, shop assistant, fashion consultant, cashier, store staff'],
+  'Retail buyer / merchandiser': ['BUYR', 'Buying and merchandising', 'fashion buyer, buyer, category manager, fashion merchandiser, retail planner, merchandiser'],
   'Sales / key account manager': ['SALE', 'Sales and accounts', 'sales manager, key account manager, relationship manager, business development, account manager, area sales manager'],
   'Supply chain specialist': ['SPLY', 'Supply chain', 'logistics manager, procurement, inventory manager, warehouse manager, sourcing, demand planner'],
-  'Project manager': ['PROJ', 'Project management', 'design project manager, creative project manager, program manager, project coordinator, producer, scrum master, delivery manager, design manager, studio manager'],
+  'Project manager': ['PROJ', 'Project management', 'design project manager, creative project manager, program manager, project coordinator, scrum master, delivery manager, design manager, studio manager'],
   'Product manager': ['PROD', 'Product management', 'associate product manager, product owner, apm, technical product manager'],
   'Event manager': ['EVNT', 'Events', 'event planner, concert promoter, tour manager, live events, festival manager, event coordinator, wedding planner'],
   'Musician / performer': ['MUSI', 'Music performance', 'singer, artist, dj, music producer, band, vocalist, performer, composer'],
-  'Video editor': ['VIDE', 'Video editing', 'motion designer, motion graphics, film editor, videographer, reels editor, animator'],
-  'Content writer / copywriter': ['WRTR', 'Content writing', 'copywriter, writer, editor, content strategist, journalist, music journalist, scriptwriter, author, blogger']
+  'Video editor': ['VIDE', 'Video editing', 'film editor, videographer, reels editor, video producer'],
+  'Content writer / copywriter': ['WRTR', 'Content writing', 'copywriter, writer, editor, content strategist, scriptwriter, author, blogger'],
+  'Market research analyst': ['MRKT', 'Market research', 'consumer insights, research analyst, market researcher, insights analyst, trend forecaster'],
+  'Interior designer': ['INTR', 'Interior design', 'set designer, exhibition designer, home stylist, space planner'],
+  'Photographer': ['PHOT', 'Photography', 'fashion photographer, product photographer, cinematographer, concert photographer'],
+  'Animator / motion designer': ['ANIM', 'Animation and motion', 'motion designer, motion graphics, animator, vfx artist, 3d artist'],
+  'Store manager': ['STOR', 'Store management', 'store manager, retail manager, showroom manager, boutique manager, floor manager'],
+  'Visual merchandiser': ['VMER', 'Visual merchandising', 'visual merchandiser, window dresser, store display, vm executive'],
+  'Business analyst': ['BIZA', 'Business analysis', 'business analyst, management consultant, strategy analyst, consultant'],
+  'Artist / talent manager': ['ARTM', 'Artist management', 'artist manager, talent manager, a&r manager, a&r, booking agent, talent agent, music manager, celebrity manager, label manager'],
+  'Film / content producer': ['PRDU', 'Film and content', 'producer, film producer, film director, content producer, podcast producer, assistant director'],
+  'Sound engineer': ['SOND', 'Sound', 'audio engineer, mixing engineer, sound designer, recording engineer, live sound'],
+  'Journalist': ['JOUR', 'Journalism', 'music journalist, fashion journalist, reporter, news anchor, sub editor'],
+  'Software developer': ['SOFT', 'Software', 'software engineer, web developer, full stack developer, frontend developer, backend developer, app developer, programmer, coder, java developer, python developer'],
+  'Data analyst': ['DATA', 'Data analysis', 'data analyst, mis executive, bi analyst, business intelligence, analytics'],
+  'AI / machine learning engineer': ['AIML', 'AI and data science', 'ai engineer, ml engineer, data scientist, prompt engineer, machine learning'],
+  'Software tester': ['TEST', 'Software testing', 'qa engineer, quality analyst, automation tester, test engineer, sdet'],
+  'IT support specialist': ['ITSU', 'IT support', 'technical support, desktop support, system administrator, network engineer, help desk'],
+  'Cybersecurity analyst': ['CYBR', 'Cybersecurity', 'cyber security, information security, ethical hacker, soc analyst, penetration tester'],
+  'HR executive': ['HREX', 'HR', 'human resources, recruiter, talent acquisition, hr manager, hr generalist, payroll'],
+  'Office administrator': ['OFFC', 'Office administration', 'admin, receptionist, secretary, back office, executive assistant, personal assistant, data entry'],
+  'Accountant': ['ACCT', 'Accounting', 'chartered accountant, ca, auditor, accounts executive, bookkeeper, tax consultant'],
+  'Customer support executive': ['CUST', 'Customer support', 'customer service, customer care, call centre, call center, bpo executive, telecaller, customer success'],
+  'Lawyer / legal executive': ['LAWY', 'Legal', 'advocate, legal advisor, company secretary, paralegal, corporate lawyer, entertainment lawyer'],
+  'Mechanical engineer': ['MECH', 'Mechanical', 'mechanical design engineer, maintenance engineer, hvac engineer'],
+  'Civil engineer': ['CIVL', 'Civil', 'site engineer, structural engineer, construction engineer'],
+  'Architect': ['ARCH', 'Architecture', 'landscape architect, urban planner, building architect'],
+  'Nurse': ['NURS', 'Nursing', 'staff nurse, nursing officer, gnm, icu nurse'],
+  'Pharmacist': ['PHAR', 'Pharmacy', 'chemist, clinical pharmacist, hospital pharmacist'],
+  'School teacher': ['TEAC', 'Teaching', 'teacher, tgt, pgt, primary teacher, educator, preschool teacher'],
+  'Education counsellor': ['COUN', 'Counselling', 'career counsellor, admission counsellor, school counsellor, student counsellor, counselor'],
+  'Restaurant manager': ['REST', 'Restaurants', 'restaurant manager, cafe manager, f&b manager, food and beverage'],
+  'Chef': ['CHEF', 'Cooking', 'cook, baker, pastry chef, sous chef, commis'],
+  'Travel consultant': ['TRVL', 'Travel', 'travel agent, tour guide, ticketing executive, tour operator, visa consultant']
 };
 
 const PITS = {
@@ -128,6 +160,8 @@ function showOptions() {
   $('message').textContent = !nothing ? '' : vague
     ? `“${typed}” fits lots of jobs. Add what kind, or pick a field.`
     : `We don’t cover “${typed}” yet. Pick a field to see the roles we have.`;
+  $('suggest').hidden = !nothing || vague;
+  if (!$('suggest').hidden) $('suggest').href = 'https://github.com/Nanzz02/role-call/issues/new?title=' + encodeURIComponent('Add a role: ' + typed);
   $('options').replaceChildren(...items.map((m, i) => el('li', {
     role: 'option', id: 'opt-' + i, 'aria-selected': 'false', class: m.role ? null : 'folder',
     on: { mousedown: e => e.preventDefault(), click: () => pick(m) }
@@ -164,7 +198,7 @@ function pick(item) {
   $('q').value = '';
   showOptions();
 }
-$('cover').textContent = `Covers ${roles.length} roles in ${FIELDS.length} fields: ${FIELDS.map(f => f.name.toLowerCase()).join('; ')}.`;
+$('cover').textContent = `Covers ${roles.length} roles in ${FIELDS.length} fields across India.`;
 $('q').addEventListener('input', showOptions);
 $('q').addEventListener('focus', showOptions);
 $('q').addEventListener('click', () => { if ($('options').hidden) showOptions(); });
@@ -212,7 +246,10 @@ function fillArena(field = null) {
   arenaWidth = $('arena').clientWidth;
   if (!arenaWidth) return;
   const list = field ? field.roles : FIELDS;
-  const r = Math.round(Math.max(56, Math.min(field ? 88 : 98, arenaWidth / 9)));
+  // Size tokens so the pile fills about half the space, however many there are.
+  const room = Math.sqrt(arenaWidth * $('arena').clientHeight * 0.5 / (list.length * Math.PI));
+  const r = Math.round(Math.max(46, Math.min(96, room, arenaWidth / 6)));
+  $('arena').style.setProperty('--r', r + 'px');
   $('drop-title').textContent = field ? field.name : 'Or pick a field';
   $('all-fields').hidden = !field;
   world.fill(list.map((x, i) => ({
@@ -344,13 +381,26 @@ function moveRow(m) {
       m.close ? el('p', { class: 'near' }, 'This is a close call. A small change in the data could move it to another group.') : null,
       el('button', { type: 'button', on: { click: () => { typedTitle = ''; $('q').value = ''; open(m.to); } } }, 'See its certificate')));
 }
+const FIRST = 6;
+function moveList(list) {
+  const rows = list.map(moveRow);
+  if (rows.length <= FIRST + 1) return rows;
+  const extra = rows.slice(FIRST);
+  extra.forEach(r => { r.hidden = true; });
+  const more = el('button', { type: 'button', class: 'plain', on: { click: () => {
+    extra.forEach(r => { r.hidden = false; });
+    more.hidden = true;
+    extra[0].querySelector('summary').focus();
+  } } }, `Show ${extra.length} more`);
+  return [...rows, more];
+}
 function drawMoves(from) {
-  $('moves-title').textContent = `Where could you go from ${/^(UI|PR)/.test(from.short) ? from.short : from.short.toLowerCase()}?`;
+  $('moves-title').textContent = `Where could you go from ${/^(UI|PR|HR|IT|AI)/.test(from.short) ? from.short : from.short.toLowerCase()}?`;
   const all = roles.filter(r => r !== from).map(r => Score.move(from, r, DATA));
   $('board').replaceChildren(...Object.entries(MOVES).map(([type, text]) => {
     const list = all.filter(m => m.type === type).sort((a, b) => RANK[a.to.position] - RANK[b.to.position] || a.share - b.share);
     return el('section', { class: 'lane' }, el('h3', {}, type), el('p', {}, text),
-      list.length ? list.map(moveRow) : el('p', { class: 'none' }, 'None of the 20 roles fit here.'));
+      list.length ? moveList(list) : el('p', { class: 'none' }, `None of the ${roles.length} roles fit here.`));
   }));
 }
 
